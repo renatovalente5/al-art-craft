@@ -13,7 +13,7 @@ as medidas ou a gravação; «Encomendar pelo WhatsApp» abre a conversa com o A
   a peça sem o fundo, feito com o Vision do Mac: `~/Websites/_ferramentas/recortar-motivo`), pousado no mesmo fundo
   de areia — as fotografias do Instagram tinham fundos de todas as cores. Sem recorte, a fotografia entra emoldurada
   no mesmo fundo.
-- **Pré-visualização:** GitHub Pages (`.github/workflows/publicar.yml`), com noindex em todas as páginas.
+- **Pré-visualização:** Worker da Cloudflare só de ficheiros (`al-art-craft-site`, desde 14 dez 2026; `.github/workflows/publicar.yml`), na raiz do endereço workers.dev guardado na variável `SITE_URL` do repositório, com noindex em todas as páginas.
 - **Painel (backoffice):** `~/Websites/al-art-craft-painel`.
 
 ## Correr

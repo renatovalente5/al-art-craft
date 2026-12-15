@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // O site da AL Art Craft em _site/.
 //   node scripts/build.mjs                                   local (python3 -m http.server 8991 --directory _site)
-//   node scripts/build.mjs --base=/al-art-craft --url=https://renatovalente5.github.io/al-art-craft   pré-visualização
+//   node scripts/build.mjs --url=<SITE_URL>                    pré-visualização (o Worker da Cloudflare, na raiz; o CI lê o SITE_URL das variáveis)
 //   node scripts/build.mjs --producao --url=https://<domínio>  no domínio: pára se faltar um dado que a lei pede
 //   --saida=<pasta> escreve noutro sítio (o ensaio do painel usa-o)
 // Antes: python3 scripts/imagens.py (as versões web das imagens, em .cache/imagens).
@@ -169,7 +169,7 @@ const MARCADORES = {
   prazo: () => (vazio(site.encomendas?.prazo) ? 'O prazo de cada encomenda fica escrito no resumo que confirma.' : esc(site.encomendas.prazo)),
   ral: () => ralHtml({ ambito: 'local', concelhos: ['Fafe'] }),
   avisoGarantia: () => `<figure class="aviso-garantia"><img src="${asset(ctx, 'legal/aviso-garantia-legal-pt.svg')}" width="600" height="848" alt="${esc(AVISO_ALT)}" loading="lazy" decoding="async"><figcaption><a href="${asset(ctx, 'legal/aviso-garantia-legal-pt.pdf')}">Descarregar o aviso oficial (PDF)</a> · <a href="https://europa.eu/youreurope/garantias" target="_blank" rel="noopener">europa.eu/youreurope/garantias</a></figcaption></figure>`,
-  'privacidade.destinatarios': () => destinatariosHtml(PRODUCAO ? { alojamento: 'cloudflare', dns: 'cloudflare' } : { alojamento: 'github' }, { formato: 'lista' }),
+  'privacidade.destinatarios': () => destinatariosHtml(PRODUCAO ? { alojamento: 'cloudflare', dns: 'cloudflare' } : { alojamento: 'cloudflare' }, { formato: 'lista' }),
 };
 function comMarcadores(pag) {
   const corpo = pag.corpo.replace(/\{\{([a-zA-Z.]+)\}\}/g, (m, nome) => {
@@ -238,8 +238,6 @@ if (URL_SITE) {
   const urls = indexaveis.map((p) => `  <url><loc>${esc(`${URL_SITE}${p.caminho}`)}</loc><lastmod>${dataDe(fonteDe(p.caminho))}</lastmod></url>`).join('\n');
   escrever('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
 }
-// GitHub Pages: sem Jekyll
-escrever('.nojekyll', '');
 
 console.log(`✓ ${feitas.length} páginas (${indexaveis.length} para o Google${PRODUCAO ? '' : ', todas com noindex na pré-visualização'}), ${nImg} imagens, ${Object.keys(videos).filter((v) => ctx.usadas.has(`video-${v}`)).length} vídeos → ${path.relative(process.cwd(), SAIDA) || '.'}`);
 if (!PRODUCAO) { const f = R.emFaltaParaProducao(site); if (f.length) console.log(`  Para o domínio ainda falta: ${f.join('; ')}.`); }
